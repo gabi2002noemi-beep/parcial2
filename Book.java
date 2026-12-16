@@ -8,7 +8,7 @@ public class Book {
         this.author = author;
         this.code = code;
     }
-    //// Devuelve el título y el código del libro en texto
+    // Devuelve el título y el código del libro en texto
     @Override
     public String toString() {
         return title + " (" + code + ")";
