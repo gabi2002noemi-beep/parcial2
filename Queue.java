@@ -5,7 +5,7 @@ public class Queue<T> {
     private Node<T> rear;
     private int size = 0;
 
-    // Agrega un elemento al final
+    // Agrega al final
     public void enqueue(T value) {
         Node<T> newNode = new Node<>(value);
 
@@ -19,38 +19,35 @@ public class Queue<T> {
         size++;
     }
 
-    // Elimina y devuelve el primer elemento
+    // Elimina el primero
     public T dequeue() {
         if (isEmpty()) {
-            throw new RuntimeException("La cola está vacía");
+            throw new RuntimeException("Cola vacía");
         }
 
         T data = front.data;
         front = front.next;
         size--;
 
-        if (front == null) {
-            rear = null;
-        }
+        if (front == null) rear = null;
 
         return data;
     }
 
-    // Consulta el primer elemento sin eliminarlo
+    // Consulta el primero
     public T peek() {
         if (isEmpty()) {
-            throw new RuntimeException("La cola está vacía");
+            throw new RuntimeException("Cola vacía");
         }
-
         return front.data;
     }
 
-    // Comprueba si la cola está vacía
+    // Comprueba si está vacía
     public boolean isEmpty() {
         return front == null;
     }
 
-    // Devuelve la cantidad de elementos
+    // Devuelve la cantidad
     public int size() {
         return size;
     }
